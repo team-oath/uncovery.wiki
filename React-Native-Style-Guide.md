@@ -25,6 +25,42 @@ The flavor of JS we use is based on ES5 but with ES6 and ES7 transforms. This me
 
 Components should be created using ES6 classes and Object Short Notation.
 
+```javascript
+
+// Bad
+
+var ChatBox = React.createClass({
+
+  getInitialState: function(){
+    return {toggle: 'on'};
+  },
+
+  render: function(){
+    return (
+      <Text> Example </Text>
+    );
+  }
+
+})
+
+// Good
+
+class ChatBox extends React.Component{
+
+  constructor(){
+    this.state = {toggle: 'on'}
+  }
+
+  render(){
+    return (
+      <Text> Example </Text>
+    );
+  }
+
+} 
+
+```
+
 Component functions that are not life-cycle functions should be created with an underscore at the beginning of the function name.
 
 ```javascript
