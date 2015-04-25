@@ -94,7 +94,51 @@ Every component function should be as parsimonious as possible. If you find your
 
 When passing a function as prop to a child component, the use of bind is not necessary. React Native automatically binds `this` to that function.
 
+```javascript
+
+// Bad
+
+render(){
+  return(
+    <CameraButton
+      selectImage={this.selectImage.bind(this)}
+    />
+  );
+}
+
+// Good
+
+render(){
+  return(
+    <CameraButton
+      selectImage={this.selectImage}
+    />
+  );
+}
+
+```
+
 It necessary however to use bind, when passing a component function to an event prop. For example:
+
+```javascript
+
+<ListView
+  renderRow={this.renderMessage.bind(this)}
+/>
+
+...
+
+renderMessage(message) {
+  return (
+    <Message 
+      message={message} 
+      navigator={this.props.navigator} 
+      fetchMessages={this.fetchMessages.bind}
+    />
+  );
+}
+
+```
 
 #### Passing Props
 
