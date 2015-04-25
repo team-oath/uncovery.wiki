@@ -21,6 +21,8 @@ The flavor of JS we use is based on ES5 but with ES6 and ES7 transforms. This me
 * Object short notation (ES6)
 * Classes (ES6)
 
+For more information see [React Native JavaScript Environment](https://facebook.github.io/react-native/docs/javascript-environment.html#content)
+
 #### Component Creation
 
 Components should be created using ES6 classes and Object Short Notation.
