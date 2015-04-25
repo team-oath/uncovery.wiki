@@ -148,7 +148,7 @@ Explicitly pass props if the number of props is small (five or less) or if the p
 
 If there are a large number of props, pass in the whole thing or use destructuring to break it apart and pass them correctly.
 
-'''javascript
+```javascript
 
 //Bad
 
@@ -179,7 +179,7 @@ var {content, ...footer} = this.props.message
   {..footer}
 />
 
-'''
+```
 
 Sometimes you want to combine objects and pass them as props. In that case use `Object.assign`.
 
