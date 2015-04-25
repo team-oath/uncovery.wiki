@@ -201,7 +201,15 @@ For more information on passing props, see React Native [Transferring Props](htt
 
 #### State and Props
 
-Props are immutable.
+Props are immutable. Do not mutate them.
+
+```javascript
+var component = <Component />;
+component.props.foo = x; // bad
+component.props.bar = y; // also bad
+
+```
+
 State is mutable.
 
 Props can be passed into state, but be explicit that they are only 'initial values'
