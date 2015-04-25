@@ -27,7 +27,13 @@ Components should be created using ES6 classes and Object Short Notation.
 
 Component functions that are not life-cycle functions should be created with an underscore at the beginning of the function name.
 
-Keep life-cycle functions at the top of the object constructor in logical order.
+Keep life-cycle functions at the top of the object constructor in logical order. For more information see [Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
+
+1. `constructor`
+2. `componentWillMount`
+3. `componentDidMount`
+4. `componentWillReceiveProps`
+5. `render`
 
 Every component function should be as parsimonious as possible. If you find yourself creating a function that is doing more than two things at once, then break up the function into smaller functions.
 
