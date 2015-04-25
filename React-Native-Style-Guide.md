@@ -164,20 +164,14 @@ If there are a large number of props, pass in the whole thing or use destructuri
 
 var {...messageProps} = this.props.message;
 
-<MessageContainer
-  {..messageProps}
-/>
+<MessageContainer {..messageProps} />
 
 // Good
 
 var {content, ...footer} = this.props.message
 
-<MessageBody
-  {content}
-/>
-<MessageFooter
-  {..footer}
-/>
+<MessageBody {content} />
+<MessageFooter {..footer} />
 
 ```
 
@@ -202,6 +196,8 @@ _onPressMessage() {
 }
 
 ```
+
+For more information on passing props, see React Native [Transferring Props](https://facebook.github.io/react/docs/transferring-props.html)
 
 #### State and Props
 
