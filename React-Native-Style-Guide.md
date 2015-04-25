@@ -148,22 +148,60 @@ Explicitly pass props if the number of props is small (five or less) or if the p
 
 If there are a large number of props, pass in the whole thing or use destructuring to break it apart and pass them correctly.
 
+'''javascript
+
+//Bad
+
+<MessageContainer
+  content=this.props.message.content
+  replies=this.props.message.replies
+  upvotes=this.props.message.upvotes
+  timestamp=this.props.message.timestamp
+  distance=this.props.message.distance
+/>
+
+// Good
+
+var {...messageProps} = this.props.message;
+
+<MessageContainer
+  {..messageProps}
+/>
+
+// Good
+
+var {content, ...footer} = this.props.message
+
+<MessageBody
+  {content}
+/>
+<MessageFooter
+  {..footer}
+/>
+
+'''
+
+Sometimes you want to combine objects and pass them as props. In that case use `Object.assign`.
+
 ```javascript
 
 _onPressMessage() {
 
   var {message, ...props} = this.props;
   var {votes, ...message} = this.props.message;
+  var fetchMessages = this._updateHearts;
 
   this.props.navigator({
     component: Comments,
-    passProps: Object.assign({..props},{..message},),
+    passProps: Object.assign(
+      {..props},
+      {..message},
+      {fetchMessages}
+    ),
   })
 }
 
 ```
-
-Sometimes you want to combine objects and pass them as props. In that case use `Object.assign`.
 
 #### State and Props
 
