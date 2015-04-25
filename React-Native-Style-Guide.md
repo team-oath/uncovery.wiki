@@ -1,9 +1,12 @@
 ### React Native Style Guide
 
 
-#### General
+#### General Guidelines
 
-Code should always be clear and concise. Modularity is essential. When in doubt, break up a component or function into smaller useful parts. Every component should be treated as an API.
+* Code should always be clear and concise. 
+* Modularity is essential. 
+* When in doubt, break up a component or function into smaller useful parts. 
+* Every component should be treated as an API.
 
 #### ES6 and ES7
 
@@ -20,11 +23,40 @@ The flavor of JS we use is based on ES5 but with ES6 and ES7 transforms. This me
 
 #### Component Creation
 
+Components should be created using ES6 classes and Object Short Notation.
+
+Component functions that are not life-cycle functions should be created with an underscore at the beginning of the function name.
+
+Keep life-cycle functions at the top of the object constructor in logical order.
+
+Every component function should be as parsimonious as possible. If you find yourself creating a function that is doing more than two things at once, then break up the function into smaller functions.
+
+#### Using Bind
+
+When passing a function as prop to a child component, the use of bind is not necessary. React Native automatically binds `this` to that function.
+
+It necessary however to use bind, when passing a component function to an event prop. For example:
+
 #### Passing Props
+
+Explicitly pass props if the number of props is small (five or less) or if the prop is important enough that you want to be explicit about it. 
+
+If there are a large number of props, pass in the whole thing or use destructuring to break it apart and pass them correctly.
+
+Sometimes you want to combine objects and pass them as props. In that case use `Object.assign`.
 
 #### State and Props
 
+Props are immutable.
+State is mutable.
+
+Props can be passed into state, but be explicit that they are only 'initial values'
+
+Be sure to  make use of `componentWillReceiveProps` to sync state and props, if props are passed to state.
+
 #### Styles
+
+Styles should be contained and exported as a separate companion file.
 
 #### Patches
 
