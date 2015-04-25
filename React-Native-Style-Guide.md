@@ -27,6 +27,23 @@ Components should be created using ES6 classes and Object Short Notation.
 
 Component functions that are not life-cycle functions should be created with an underscore at the beginning of the function name.
 
+```javascript
+
+_fetchmessages(){
+  fetch(requestURL)
+    .then((response)=> response.json() )
+    .then((responseData)=> {
+      this.setState({messages: responseData})
+    })
+    .done(); 
+}
+
+_turnEditOn(){
+  this.setState({edit: true});
+}
+
+```
+
 Keep life-cycle functions at the top of the object constructor in logical order. For more information see [Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
 
 1. `constructor`
