@@ -200,9 +200,11 @@ For more information on passing props, see React Native [Transferring Props](htt
 Props are immutable. Do not mutate them.
 
 ```javascript
+// Bad
+
 var component = <Component />;
-component.props.foo = x; // bad
-component.props.bar = y; // also bad
+component.props.foo = x; 
+component.props.bar = y;
 
 ```
 
