@@ -144,7 +144,7 @@ renderMessage(message) {
 
 #### Passing Props
 
-Explicitly pass props if the number of props is small (five or less) or if the prop is important enough that you want to be explicit about it. 
+Explicitly pass props if the number of props is small or if the prop is important enough that you want to be explicit about it. 
 
 If there are a large number of props, pass in the whole thing or use destructuring to break it apart and pass them correctly.
 
@@ -210,13 +210,50 @@ component.props.bar = y;
 
 State is mutable.
 
+```javascript
+
+constructor(){
+  this.state = {messages:[]};
+}
+
+...
+
+_addMessages(data){
+  var messages = data.messages;
+  this.setState({
+    messages: this.state.messages.push(messages)
+  })
+}
+
+```
+
 Props can be passed into state, but be explicit that they are only 'initial values'
+
+```javascript
+
+constructor(props){
+  var initialNum = this.props.numHearts;
+  this.state = {numHearts: initialNum};
+}
+
+...
+
+_handleClick(){
+  this.setState({numHearts: this.state.numHearts + 1});
+}
+
+```
 
 Be sure to  make use of `componentWillReceiveProps` to sync state and props, if props are passed to state.
 
-#### Styles
+```javascript
 
-Styles should be contained and exported as a separate companion file.
+componentWillReceiveProps(props){
+  this.setState({numHearts: props.numHearts});
+}
+```
+
+#### Stylesheet
 
 #### Patches
 
