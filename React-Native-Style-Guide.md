@@ -3,10 +3,8 @@
 
 #### General Guidelines
 
-* Code should always be clear and concise. 
-* Modularity is essential. 
-* When in doubt, break up a component or function into smaller useful parts. 
 * Every component should be treated as an API.
+* When in doubt, break up a component or function into smaller useful parts. 
 
 #### ES6 and ES7
 
@@ -82,13 +80,15 @@ _turnEditOn(){
 
 ```
 
-Keep life-cycle functions at the top of the object constructor in logical order. For more information see [Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
+Keep life-cycle functions at the top of the object constructor in logical order. 
 
 1. `constructor`
 2. `componentWillMount`
 3. `componentDidMount`
 4. `componentWillReceiveProps`
 5. `render`
+
+For more information see [Component Specs and Lifecycle](https://facebook.github.io/react/docs/component-specs.html)
 
 Every component function should be as parsimonious as possible. If you find yourself creating a function that is doing more than two things at once, then break up the function into smaller functions.
 
@@ -152,19 +152,15 @@ If there are a large number of props, pass in the whole thing or use destructuri
 
 //Bad
 
-<MessageContainer
+<MessageBody
   content=this.props.message.content
+/>
+<MessageFooter
   replies=this.props.message.replies
   upvotes=this.props.message.upvotes
   timestamp=this.props.message.timestamp
   distance=this.props.message.distance
 />
-
-// Good
-
-var {...messageProps} = this.props.message;
-
-<MessageContainer {..messageProps} />
 
 // Good
 
